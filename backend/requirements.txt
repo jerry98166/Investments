@@ -1,0 +1,65 @@
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+websockets==12.0
+python-socketio==5.11.0
+python-dotenv==1.0.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# 資料庫
+sqlalchemy==2.0.25
+aiosqlite==0.19.0  # SQLite 異步支援
+asyncpg==0.29.0    # PostgreSQL（可選）
+alembic==1.13.1
+redis==5.0.1
+psycopg2-binary==2.9.9  # PostgreSQL（可選）
+
+# 認證與安全
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+
+# HTTP 客戶端
+httpx==0.26.0
+aiohttp==3.9.1
+requests==2.31.0
+
+# 數據處理
+pandas==2.1.4
+numpy==1.26.3
+ta-lib==0.4.28  # 技術分析庫
+mplfinance==0.12.10b0
+
+# 富邦證券 API
+fubon-neo==0.3.0  # 富邦新一代 API
+
+# 任務佇列
+celery==5.3.4
+flower==2.0.1
+
+# 日誌與監控
+loguru==0.7.2
+prometheus-client==0.19.0
+
+# 工具庫
+python-dateutil==2.8.2
+pytz==2023.3.post1
+arrow==1.3.0
+
+# WebSocket 推送
+python-socketio[asyncio]==5.11.0
+aioredis==2.0.1
+
+# 数据验证
+email-validator==2.1.0
+
+# 测试
+pytest==7.4.4
+pytest-asyncio==0.23.3
+pytest-cov==4.1.0
+httpx==0.26.0
+
+# 开发工具
+black==23.12.1
+flake8==7.0.0
+mypy==1.8.0
