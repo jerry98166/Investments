@@ -1,5 +1,5 @@
 """
-认证API路由
+認證API路由
 """
 from datetime import timedelta
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -82,24 +82,24 @@ async def login(
     form_data: OAuth2PasswordRequestForm = Depends(),
     db: AsyncSession = Depends(get_db)
 ):
-    """用户登录"""
+    """用戶登錄"""
     result = await db.execute(select(User).where(User.username == form_data.username))
     user = result.scalar_one_or_none()
     
     if not user or not verify_password(form_data.password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="用户名或密码错误",
+            detail="用戶名或密碼錯誤",
             headers={"WWW-Authenticate": "Bearer"},
         )
     
     if not user.is_active:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="账户已被禁用"
+            detail="賬戶已被禁用"
         )
     
-    # 创建访问令牌
+    # 創建訪問令牌
     access_token_expires = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     access_token = create_access_token(
         data={"sub": user.username},
@@ -111,11 +111,11 @@ async def login(
 
 @router.get("/me", response_model=UserResponse)
 async def get_current_user_info(current_user: User = Depends(get_current_user)):
-    """获取当前用户信息"""
+    """獲取當前用戶信息"""
     return current_user
 
 
 @router.post("/logout")
 async def logout():
-    """用户登出"""
+    """用戶登出"""
     return {"message": "登出成功"}

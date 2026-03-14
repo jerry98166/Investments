@@ -1,5 +1,5 @@
 """
-警报API路由
+警報API路由
 """
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -20,7 +20,7 @@ async def create_alert(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """创建价格警报"""
+    """創建價格警報"""
     alert = Alert(
         user_id=current_user.id,
         symbol=alert_data.symbol,
@@ -42,7 +42,7 @@ async def get_alerts(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取警报列表"""
+    """獲取警報列表"""
     query = select(Alert).where(Alert.user_id == current_user.id)
     
     if is_active is not None:
@@ -61,7 +61,7 @@ async def delete_alert(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """删除警报"""
+    """刪除警報"""
     result = await db.execute(
         select(Alert).where(
             and_(Alert.id == alert_id, Alert.user_id == current_user.id)
@@ -70,12 +70,12 @@ async def delete_alert(
     alert = result.scalar_one_or_none()
     
     if not alert:
-        raise HTTPException(status_code=404, detail="警报不存在")
+        raise HTTPException(status_code=404, detail="警報不存在")
     
     await db.delete(alert)
     await db.commit()
     
-    return {"message": "警报已删除"}
+    return {"message": "警報已刪除"}
 
 
 @router.post("/{alert_id}/toggle")
@@ -84,7 +84,7 @@ async def toggle_alert(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """切换警报状态"""
+    """切換警報狀態"""
     result = await db.execute(
         select(Alert).where(
             and_(Alert.id == alert_id, Alert.user_id == current_user.id)
@@ -93,9 +93,9 @@ async def toggle_alert(
     alert = result.scalar_one_or_none()
     
     if not alert:
-        raise HTTPException(status_code=404, detail="警报不存在")
+        raise HTTPException(status_code=404, detail="警報不存在")
     
     alert.is_active = not alert.is_active
     await db.commit()
     
-    return {"message": "警报状态已更新", "is_active": alert.is_active}
+    return {"message": "警報狀態已更新", "is_active": alert.is_active}

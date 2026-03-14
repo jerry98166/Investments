@@ -1,5 +1,5 @@
 """
-投资组合API路由
+投資組合API路由
 """
 from typing import List
 from fastapi import APIRouter, Depends
@@ -20,13 +20,13 @@ async def get_all_positions(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取所有持仓"""
+    """獲取所有持倉"""
     result = await db.execute(
         select(Portfolio).where(Portfolio.user_id == current_user.id)
     )
     positions = result.scalars().all()
     
-    # 计算盈亏百分比
+    # 計算盈虧百分比
     response = []
     for pos in positions:
         pos_dict = {
@@ -52,7 +52,7 @@ async def get_portfolio_summary(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取投资组合摘要"""
+    """獲取投資組合摘要"""
     portfolio_service = PortfolioService(db)
     summary = await portfolio_service.get_portfolio_summary(current_user.id)
     return summary
@@ -64,7 +64,7 @@ async def get_performance(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取投资绩效"""
+    """獲取投資績效"""
     portfolio_service = PortfolioService(db)
     performance = await portfolio_service.get_performance(current_user.id, period)
     return performance
@@ -75,7 +75,7 @@ async def get_asset_allocation(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取资产配置分析"""
+    """獲取資產配置分析"""
     portfolio_service = PortfolioService(db)
     allocation = await portfolio_service.get_asset_allocation(current_user.id)
     return allocation
@@ -86,7 +86,7 @@ async def get_risk_metrics(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取风险指标"""
+    """獲取風險指標"""
     portfolio_service = PortfolioService(db)
     risk_metrics = await portfolio_service.calculate_risk_metrics(current_user.id)
     return risk_metrics

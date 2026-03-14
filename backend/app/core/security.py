@@ -1,5 +1,5 @@
 """
-JWT认证工具
+JWT認證工具
 """
 from datetime import datetime, timedelta
 from typing import Optional
@@ -9,22 +9,22 @@ from fastapi import HTTPException, status
 
 from app.core.config import settings
 
-# 密码加密上下文
+# 密碼加密上下文
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """验证密码"""
+    """驗證密碼"""
     return pwd_context.verify(plain_password, hashed_password)
 
 
 def get_password_hash(password: str) -> str:
-    """获取密码哈希"""
+    """獲取密碼哈希"""
     return pwd_context.hash(password)
 
 
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
-    """创建访问令牌"""
+    """創建訪問令牌"""
     to_encode = data.copy()
     
     if expires_delta:
@@ -39,13 +39,13 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -
 
 
 def verify_token(token: str) -> dict:
-    """验证令牌"""
+    """驗證令牌"""
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
         return payload
     except JWTError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="无效的认证凭证",
+            detail="無效的認證憑證",
             headers={"WWW-Authenticate": "Bearer"},
         )

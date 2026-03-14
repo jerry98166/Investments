@@ -21,7 +21,7 @@ async def create_strategy(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """创建交易策略"""
+    """創建交易策略"""
     strategy = Strategy(
         user_id=current_user.id,
         name=strategy_data.name,
@@ -42,7 +42,7 @@ async def get_strategies(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取策略列表"""
+    """獲取策略列表"""
     result = await db.execute(
         select(Strategy).where(Strategy.user_id == current_user.id).order_by(Strategy.created_at.desc())
     )
@@ -56,7 +56,7 @@ async def get_strategy(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取策略详情"""
+    """獲取策略詳情"""
     result = await db.execute(
         select(Strategy).where(
             and_(Strategy.id == strategy_id, Strategy.user_id == current_user.id)
@@ -77,8 +77,8 @@ async def run_backtest(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """运行策略回测"""
-    # 验证策略存在
+    """運行策略回測"""
+    # 驗證策略存在
     result = await db.execute(
         select(Strategy).where(
             and_(Strategy.id == strategy_id, Strategy.user_id == current_user.id)
@@ -89,7 +89,7 @@ async def run_backtest(
     if not strategy:
         raise HTTPException(status_code=404, detail="策略不存在")
     
-    # 运行回测
+    # 運行回測
     strategy_service = StrategyService(db)
     backtest_result = await strategy_service.run_backtest(strategy, backtest_data)
     
@@ -102,7 +102,7 @@ async def activate_strategy(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """启动策略（开始自动交易）"""
+    """啓動策略（開始自動交易）"""
     result = await db.execute(
         select(Strategy).where(
             and_(Strategy.id == strategy_id, Strategy.user_id == current_user.id)
@@ -116,7 +116,7 @@ async def activate_strategy(
     strategy.is_active = True
     await db.commit()
     
-    return {"message": "策略已启动", "strategy_id": strategy_id}
+    return {"message": "策略已啓動", "strategy_id": strategy_id}
 
 
 @router.post("/{strategy_id}/deactivate")
@@ -148,7 +148,7 @@ async def delete_strategy(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """删除策略"""
+    """刪除策略"""
     result = await db.execute(
         select(Strategy).where(
             and_(Strategy.id == strategy_id, Strategy.user_id == current_user.id)
@@ -162,4 +162,4 @@ async def delete_strategy(
     await db.delete(strategy)
     await db.commit()
     
-    return {"message": "策略已删除"}
+    return {"message": "策略已刪除"}

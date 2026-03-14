@@ -1,5 +1,5 @@
 """
-数据库配置与连接
+數據庫配置與連接
 """
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
 from sqlalchemy.orm import declarative_base

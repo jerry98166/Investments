@@ -1,26 +1,26 @@
 #!/bin/bash
 
-echo "🚀 投资交易平台安装脚本"
+echo "🚀 投資交易平臺安裝腳本"
 echo "================================"
 
-# 检查Python版本
-echo "检查Python版本..."
-python3 --version || { echo "❌ 请先安装Python 3.10+"; exit 1; }
+# 檢查Python版本
+echo "檢查Python版本..."
+python3 --version || { echo "❌ 請先安裝Python 3.10+"; exit 1; }
 
-# 检查Node.js版本
-echo "检查Node.js版本..."
-node --version || { echo "❌ 请先安装Node.js 18+"; exit 1; }
+# 檢查Node.js版本
+echo "檢查Node.js版本..."
+node --version || { echo "❌ 請先安裝Node.js 18+"; exit 1; }
 
-# 检查PostgreSQL
-echo "检查PostgreSQL..."
-psql --version || { echo "❌ 请先安装PostgreSQL"; exit 1; }
+# 檢查PostgreSQL
+echo "檢查PostgreSQL..."
+psql --version || { echo "❌ 請先安裝PostgreSQL"; exit 1; }
 
-# 检查Redis
-echo "检查Redis..."
-redis-cli --version || { echo "❌ 请先安装Redis"; exit 1; }
+# 檢查Redis
+echo "檢查Redis..."
+redis-cli --version || { echo "❌ 請先安裝Redis"; exit 1; }
 
 echo ""
-echo "📦 安装后端依赖..."
+echo "📦 安裝後端依賴..."
 cd backend
 python3 -m venv venv
 source venv/bin/activate
@@ -28,32 +28,32 @@ pip install --upgrade pip
 pip install -r requirements.txt
 
 echo ""
-echo "📦 安装前端依赖..."
+echo "📦 安裝前端依賴..."
 cd ../frontend
 npm install
 
 echo ""
-echo "⚙️  配置环境变量..."
+echo "⚙️  配置環境變量..."
 cd ..
 if [ ! -f config/.env ]; then
     cp config/.env.example config/.env
-    echo "✅ 已创建 config/.env，请编辑填入富邦证券API凭证"
+    echo "✅ 已創建 config/.env，請編輯填入富邦證券API憑證"
 fi
 
 echo ""
-echo "🗄️  初始化数据库..."
-# 这里可以添加数据库初始化脚本
+echo "🗄️  初始化數據庫..."
+# 這裏可以添加數據庫初始化腳本
 
 echo ""
 echo "================================"
-echo "✅ 安装完成！"
+echo "✅ 安裝完成！"
 echo ""
-echo "启动服务："
-echo "  后端: cd backend && python main.py"
+echo "啓動服務："
+echo "  後端: cd backend && python main.py"
 echo "  前端: cd frontend && npm run dev"
 echo ""
-echo "访问地址："
+echo "訪問地址："
 echo "  前端: http://localhost:3000"
-echo "  API文档: http://localhost:8000/docs"
+echo "  API文檔: http://localhost:8000/docs"
 echo ""
-echo "⚠️  记得先配置 config/.env 文件！"
+echo "⚠️  記得先配置 config/.env 文件！"

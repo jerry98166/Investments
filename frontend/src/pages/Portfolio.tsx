@@ -5,7 +5,7 @@ export default function Portfolio() {
   const positions = [
     { 
       symbol: '2330', 
-      name: '台積電', 
+      name: '臺積電', 
       quantity: 1000, 
       avgPrice: 580.0,
       currentPrice: 595.0, 
@@ -90,7 +90,7 @@ export default function Portfolio() {
                 <DollarOutlined style={{ color: '#1890ff', fontSize: 20 }} />
               </div>
               <div style={{ fontSize: 28, fontWeight: 700, color: '#262626' }}>
-                ${(totalValue / 10000).toFixed(1)}万
+                ${(totalValue / 10000).toFixed(1)}萬
               </div>
               <Progress 
                 percent={75} 
@@ -115,7 +115,7 @@ export default function Portfolio() {
                 <PieChartOutlined style={{ color: '#722ed1', fontSize: 20 }} />
               </div>
               <div style={{ fontSize: 28, fontWeight: 700, color: '#262626' }}>
-                ${(totalCost / 10000).toFixed(1)}万
+                ${(totalCost / 10000).toFixed(1)}萬
               </div>
               <div style={{ fontSize: 12, color: '#8c8c8c' }}>
                 初始投資金額
@@ -138,7 +138,7 @@ export default function Portfolio() {
                 {totalPnl >= 0 ? <RiseOutlined style={{ fontSize: 20 }} /> : <FallOutlined style={{ fontSize: 20 }} />}
               </div>
               <div style={{ fontSize: 28, fontWeight: 700 }}>
-                {totalPnl >= 0 ? '+' : ''}{(totalPnl / 10000).toFixed(1)}万
+                {totalPnl >= 0 ? '+' : ''}{(totalPnl / 10000).toFixed(1)}萬
               </div>
               <div style={{ fontSize: 12, opacity: 0.9 }}>
                 {totalPnl >= 0 ? '獲利中' : '虐損中'}

@@ -7,7 +7,7 @@ export default function Orders() {
     { 
       id: 1, 
       symbol: '2330', 
-      name: '台積電',
+      name: '臺積電',
       side: 'buy', 
       orderType: 'limit',
       quantity: 100, 
@@ -250,14 +250,14 @@ export default function Orders() {
               value={cancelledOrders.length}
               valueStyle={{ fontSize: 32, fontWeight: 700, color: '#8c8c8c' }}
               prefix={<CloseCircleOutlined />}
-              suffix="笔"
+              suffix="筆"
             />
           </Card>
         </Col>
       </Row>
 
       <Card 
-        title={<span style={{ fontSize: 16, fontWeight: 600 }}>订单列表</span>}
+        title={<span style={{ fontSize: 16, fontWeight: 600 }}>訂單列表</span>}
         bordered={false}
         className="card-shadow"
         style={{ borderRadius: 16 }}
@@ -266,7 +266,7 @@ export default function Orders() {
           items={[
             {
               key: 'all',
-              label: <span style={{ fontWeight: 600 }}>全部订单 ({allOrders.length})</span>,
+              label: <span style={{ fontWeight: 600 }}>全部訂單 ({allOrders.length})</span>,
               children: (
                 <Table 
                   columns={columns} 

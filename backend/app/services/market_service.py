@@ -1,5 +1,5 @@
 """
-行情服务层
+行情服務層
 """
 from typing import List, Dict
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,23 +9,23 @@ from app.brokers.fubon import get_fubon_broker
 
 
 class MarketService:
-    """行情服务"""
+    """行情服務"""
     
     def __init__(self, db: AsyncSession):
         self.db = db
         self.broker = get_fubon_broker()
     
     async def get_quote(self, symbol: str) -> Dict:
-        """获取即时报价"""
+        """獲取即時報價"""
         try:
             quote = await self.broker.get_quote(symbol)
             return quote
         except Exception as e:
-            logger.error(f"获取报价失败: {e}")
+            logger.error(f"獲取報價失敗: {e}")
             return None
     
     async def get_multiple_quotes(self, symbols: List[str]) -> List[Dict]:
-        """获取多个股票报价"""
+        """獲取多個股票報價"""
         quotes = []
         for symbol in symbols:
             quote = await self.get_quote(symbol)
@@ -35,61 +35,61 @@ class MarketService:
     
     async def get_klines(self, symbol: str, timeframe: str = "1d",
                         start_date: str = None, end_date: str = None) -> List[Dict]:
-        """获取K线数据"""
+        """獲取K線數據"""
         try:
             klines = await self.broker.get_klines(symbol, timeframe, start_date, end_date)
             return klines
         except Exception as e:
-            logger.error(f"获取K线数据失败: {e}")
+            logger.error(f"獲取K線數據失敗: {e}")
             return []
     
     async def get_market_depth(self, symbol: str) -> Dict:
-        """获取五档报价"""
+        """獲取五檔報價"""
         try:
             depth = await self.broker.get_market_depth(symbol)
             return depth
         except Exception as e:
-            logger.error(f"获取五档报价失败: {e}")
+            logger.error(f"獲取五檔報價失敗: {e}")
             return {}
     
     async def get_tick_data(self, symbol: str, limit: int = 50) -> List[Dict]:
-        """获取逐笔成交"""
+        """獲取逐筆成交"""
         try:
-            # 这里需要实现逐笔成交数据获取
+            # 這裏需要實現逐筆成交數據獲取
             ticks = []
             return ticks
         except Exception as e:
-            logger.error(f"获取逐笔成交失败: {e}")
+            logger.error(f"獲取逐筆成交失敗: {e}")
             return []
     
     async def search_symbols(self, keyword: str) -> List[Dict]:
-        """搜索股票代码"""
+        """搜索股票代碼"""
         try:
-            # 这里应该实现股票搜索功能
-            # 可以从数据库或API获取
+            # 這裏應該實現股票搜索功能
+            # 可以從數據庫或API獲取
             results = [
-                {"symbol": "2330", "name": "台积电", "type": "stock"},
-                {"symbol": "2317", "name": "鸿海", "type": "stock"},
+                {"symbol": "2330", "name": "臺積電", "type": "stock"},
+                {"symbol": "2317", "name": "鴻海", "type": "stock"},
             ]
             return results
         except Exception as e:
-            logger.error(f"搜索股票失败: {e}")
+            logger.error(f"搜索股票失敗: {e}")
             return []
     
     async def get_market_indices(self) -> List[Dict]:
-        """获取大盘指数"""
+        """獲取大盤指數"""
         try:
             indices = [
                 {
                     "symbol": "TAIEX",
-                    "name": "加权指数",
+                    "name": "加權指數",
                     "price": 17500.0,
                     "change": 125.5,
                     "change_percent": 0.72
                 },
                 {
                     "symbol": "OTC",
-                    "name": "柜买指数",
+                    "name": "櫃買指數",
                     "price": 215.50,
                     "change": 1.25,
                     "change_percent": 0.58
@@ -97,5 +97,5 @@ class MarketService:
             ]
             return indices
         except Exception as e:
-            logger.error(f"获取大盘指数失败: {e}")
+            logger.error(f"獲取大盤指數失敗: {e}")
             return []

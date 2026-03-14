@@ -1,110 +1,110 @@
-# 开发指南
+# 開發指南
 
-## 环境准备
+## 環境準備
 
-### 必要软件
+### 必要軟件
 - Python 3.10+
 - Node.js 18+
 - PostgreSQL 14+
 - Redis 7+
 - Git
 
-### 推荐工具
+### 推薦工具
 - Visual Studio Code
-- Postman (API测试)
-- pgAdmin (数据库管理)
+- Postman (API測試)
+- pgAdmin (數據庫管理)
 - Redis Desktop Manager
 
-## 项目设置
+## 項目設置
 
-### 1. 克隆项目
+### 1. 克隆項目
 ```bash
 cd /Users/gaomenglin/Desktop/Investments
 ```
 
-### 2. 后端设置
+### 2. 後端設置
 
 ```bash
 cd backend
 
-# 创建虚拟环境
+# 創建虛擬環境
 python3 -m venv venv
 source venv/bin/activate  # macOS/Linux
 # venv\Scripts\activate  # Windows
 
-# 安装依赖
+# 安裝依賴
 pip install -r requirements.txt
 
-# 配置环境变量
+# 配置環境變量
 cp ../config/.env.example ../config/.env
-# 编辑 .env 文件，填入必要配置
+# 編輯 .env 文件，填入必要配置
 ```
 
-### 3. 前端设置
+### 3. 前端設置
 
 ```bash
 cd frontend
 
-# 安装依赖
+# 安裝依賴
 npm install
 
 # 或使用 yarn
 yarn install
 ```
 
-### 4. 数据库设置
+### 4. 數據庫設置
 
 ```bash
-# 创建数据库
+# 創建數據庫
 createdb investment_db
 
-# 运行迁移
+# 運行遷移
 cd backend
 alembic upgrade head
 ```
 
-## 开发运行
+## 開發運行
 
-### 启动后端
+### 啓動後端
 ```bash
 cd backend
 source venv/bin/activate
 python main.py
 ```
 
-访问：
+訪問：
 - API: http://localhost:8000
-- API文档: http://localhost:8000/docs
+- API文檔: http://localhost:8000/docs
 - ReDoc: http://localhost:8000/redoc
 
-### 启动前端
+### 啓動前端
 ```bash
 cd frontend
 npm run dev
 ```
 
-访问：http://localhost:3000
+訪問：http://localhost:3000
 
-### 启动完整服务（Docker）
+### 啓動完整服務（Docker）
 ```bash
 docker-compose up -d
 ```
 
-## 代码规范
+## 代碼規範
 
-### Python (后端)
+### Python (後端)
 
 使用Black格式化：
 ```bash
 black backend/
 ```
 
-使用flake8检查：
+使用flake8檢查：
 ```bash
 flake8 backend/
 ```
 
-类型检查：
+類型檢查：
 ```bash
 mypy backend/
 ```
@@ -116,39 +116,39 @@ mypy backend/
 npm run lint
 ```
 
-## 项目结构
+## 項目結構
 
-### 后端架构
+### 後端架構
 ```
 backend/
 ├── app/
 │   ├── api/          # API路由
 │   ├── core/         # 核心配置
-│   ├── models/       # 数据模型
-│   ├── services/     # 业务逻辑
+│   ├── models/       # 數據模型
+│   ├── services/     # 業務邏輯
 │   ├── brokers/      # 券商接口
 │   └── strategies/   # 交易策略
-├── tests/            # 测试
+├── tests/            # 測試
 └── main.py          # 入口
 ```
 
-### 前端架构
+### 前端架構
 ```
 frontend/
 ├── src/
-│   ├── components/   # 组件
-│   ├── pages/        # 页面
-│   ├── stores/       # 状态管理
-│   ├── services/     # API服务
-│   └── utils/        # 工具函数
-└── public/          # 静态资源
+│   ├── components/   # 組件
+│   ├── pages/        # 頁面
+│   ├── stores/       # 狀態管理
+│   ├── services/     # API服務
+│   └── utils/        # 工具函數
+└── public/          # 靜態資源
 ```
 
 ## 添加新功能
 
-### 1. 添加新的API端点
+### 1. 添加新的API端點
 
-#### 后端 (backend/app/api/example.py)
+#### 後端 (backend/app/api/example.py)
 ```python
 from fastapi import APIRouter, Depends
 from app.api.auth import get_current_user
@@ -160,16 +160,16 @@ async def get_example(current_user = Depends(get_current_user)):
     return {"message": "Example"}
 ```
 
-#### 注册路由 (backend/main.py)
+#### 註冊路由 (backend/main.py)
 ```python
 from app.api import example
 
 app.include_router(example.router, prefix="/api/example", tags=["示例"])
 ```
 
-### 2. 添加新的数据模型
+### 2. 添加新的數據模型
 
-#### 数据库模型 (backend/app/models/models.py)
+#### 數據庫模型 (backend/app/models/models.py)
 ```python
 class Example(Base):
     __tablename__ = "examples"
@@ -191,16 +191,16 @@ class ExampleResponse(BaseModel):
         from_attributes = True
 ```
 
-### 3. 添加新的前端页面
+### 3. 添加新的前端頁面
 
-#### 创建页面组件 (frontend/src/pages/Example.tsx)
+#### 創建頁面組件 (frontend/src/pages/Example.tsx)
 ```tsx
 import { Card } from 'antd'
 
 export default function Example() {
   return (
-    <Card title="示例页面">
-      <p>内容</p>
+    <Card title="示例頁面">
+      <p>內容</p>
     </Card>
   )
 }
@@ -211,24 +211,24 @@ export default function Example() {
 <Route path="/example" element={<Example />} />
 ```
 
-## 测试
+## 測試
 
-### 后端测试
+### 後端測試
 ```bash
 cd backend
 pytest
-pytest --cov=app tests/  # 带覆盖率
+pytest --cov=app tests/  # 帶覆蓋率
 ```
 
-### 前端测试
+### 前端測試
 ```bash
 cd frontend
 npm test
 ```
 
-## 调试
+## 調試
 
-### 后端调试
+### 後端調試
 VS Code配置 (.vscode/launch.json):
 ```json
 {
@@ -246,77 +246,77 @@ VS Code配置 (.vscode/launch.json):
 }
 ```
 
-### 前端调试
-使用浏览器DevTools或VS Code调试器
+### 前端調試
+使用瀏覽器DevTools或VS Code調試器
 
-## 数据库迁移
+## 數據庫遷移
 
-### 创建迁移
+### 創建遷移
 ```bash
 cd backend
 alembic revision --autogenerate -m "描述"
 ```
 
-### 应用迁移
+### 應用遷移
 ```bash
 alembic upgrade head
 ```
 
-### 回滚迁移
+### 回滾遷移
 ```bash
 alembic downgrade -1
 ```
 
-## 常见问题
+## 常見問題
 
-### 1. 数据库连接失败
-- 检查PostgreSQL是否运行
-- 检查DATABASE_URL配置
-- 检查防火墙设置
+### 1. 數據庫連接失敗
+- 檢查PostgreSQL是否運行
+- 檢查DATABASE_URL配置
+- 檢查防火牆設置
 
-### 2. 富邦API连接失败
-- 检查API密钥是否正确
-- 检查网络连接
-- 检查API环境设置 (sandbox/production)
+### 2. 富邦API連接失敗
+- 檢查API密鑰是否正確
+- 檢查網絡連接
+- 檢查API環境設置 (sandbox/production)
 
-### 3. 前端无法连接后端
-- 检查后端是否运行
-- 检查CORS设置
-- 检查代理配置
+### 3. 前端無法連接後端
+- 檢查後端是否運行
+- 檢查CORS設置
+- 檢查代理配置
 
-## 性能优化
+## 性能優化
 
-### 后端优化
-- 使用Redis缓存
-- 数据库索引优化
-- 异步处理耗时操作
-- 使用连接池
+### 後端優化
+- 使用Redis緩存
+- 數據庫索引優化
+- 異步處理耗時操作
+- 使用連接池
 
-### 前端优化
-- 代码分割
-- 懒加载
-- 虚拟滚动
-- 图片优化
+### 前端優化
+- 代碼分割
+- 懶加載
+- 虛擬滾動
+- 圖片優化
 
-## 安全建议
+## 安全建議
 
 - ✅ 不要提交 .env 文件
-- ✅ 定期更新依赖
+- ✅ 定期更新依賴
 - ✅ 使用HTTPS
-- ✅ 验证用户输入
-- ✅ 实施访问控制
-- ✅ 日志敏感信息脱敏
+- ✅ 驗證用戶輸入
+- ✅ 實施訪問控制
+- ✅ 日誌敏感信息脫敏
 
-## 贡献指南
+## 貢獻指南
 
-1. Fork项目
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
+1. Fork項目
+2. 創建特性分支 (`git checkout -b feature/AmazingFeature`)
 3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启Pull Request
+5. 開啓Pull Request
 
-## 获取帮助
+## 獲取幫助
 
-- 查看文档: `/docs`
+- 查看文檔: `/docs`
 - 提交Issue
-- 联系开发者
+- 聯繫開發者

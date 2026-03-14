@@ -99,7 +99,7 @@ export default function Login() {
               fontWeight: 700,
               color: 'white'
             }}>
-              投资交易平台
+              投資交易平臺
             </h1>
           </div>
           
@@ -139,7 +139,7 @@ export default function Login() {
                 <TrophyOutlined style={{ fontSize: 24 }} />
                 <div>
                   <div style={{ fontWeight: 600, fontSize: 16 }}>智能策略</div>
-                  <div style={{ fontSize: 13, opacity: 0.9 }}>AI辅助决策</div>
+                  <div style={{ fontSize: 13, opacity: 0.9 }}>AI輔助決策</div>
                 </div>
               </Space>
             </div>
@@ -201,7 +201,7 @@ export default function Login() {
                     >
                       <Input 
                         prefix={<UserOutlined style={{ color: '#8c8c8c' }} />} 
-                        placeholder="用户名" 
+                        placeholder="用戶名" 
                         size="large"
                         style={{ borderRadius: 8 }}
                       />

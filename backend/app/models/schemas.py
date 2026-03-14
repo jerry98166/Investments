@@ -1,5 +1,5 @@
 """
-Pydantic Schemas - 数据验证模型
+Pydantic Schemas - 數據驗證模型
 """
 from datetime import datetime
 from typing import Optional, List
@@ -7,7 +7,7 @@ from pydantic import BaseModel, EmailStr, Field
 from app.models.models import OrderType, OrderSide, OrderStatus, ProductType
 
 
-# ==================== 用户相关 ====================
+# ==================== 用戶相關 ====================
 class UserBase(BaseModel):
     username: str = Field(..., min_length=3, max_length=50)
     email: EmailStr
@@ -38,9 +38,9 @@ class Token(BaseModel):
     token_type: str = "bearer"
 
 
-# ==================== 交易相关 ====================
+# ==================== 交易相關 ====================
 class OrderCreate(BaseModel):
-    symbol: str = Field(..., description="股票或期货代码")
+    symbol: str = Field(..., description="股票或期貨代碼")
     product_type: ProductType
     order_type: OrderType
     side: OrderSide
@@ -71,7 +71,7 @@ class OrderCancel(BaseModel):
     order_id: int
 
 
-# ==================== 持仓相关 ====================
+# ==================== 持倉相關 ====================
 class PortfolioResponse(BaseModel):
     id: int
     symbol: str
@@ -97,7 +97,7 @@ class PortfolioSummary(BaseModel):
     positions: List[PortfolioResponse]
 
 
-# ==================== 行情相关 ====================
+# ==================== 行情相關 ====================
 class Quote(BaseModel):
     symbol: str
     name: str
@@ -123,12 +123,12 @@ class Kline(BaseModel):
 
 class MarketDataRequest(BaseModel):
     symbol: str
-    timeframe: str = Field(default="1d", description="K线周期: 1m, 5m, 15m, 1h, 1d")
+    timeframe: str = Field(default="1d", description="K線週期: 1m, 5m, 15m, 1h, 1d")
     start_date: Optional[str] = None
     end_date: Optional[str] = None
 
 
-# ==================== 策略相关 ====================
+# ==================== 策略相關 ====================
 class StrategyCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
     description: Optional[str] = None
@@ -167,7 +167,7 @@ class BacktestResult(BaseModel):
     equity_curve: List[dict]
 
 
-# ==================== 警报相关 ====================
+# ==================== 警報相關 ====================
 class AlertCreate(BaseModel):
     symbol: str
     condition: str = Field(..., regex="^(>|<|>=|<=|==)$")
@@ -190,7 +190,7 @@ class AlertResponse(BaseModel):
         from_attributes = True
 
 
-# ==================== 新闻相关 ====================
+# ==================== 新聞相關 ====================
 class NewsResponse(BaseModel):
     id: int
     title: str

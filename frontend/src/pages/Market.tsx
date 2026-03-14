@@ -4,7 +4,7 @@ import { RiseOutlined, FallOutlined, FireOutlined, TrophyOutlined, LineChartOutl
 export default function Market() {
   // 熱門股票數據
   const hotStocks = [
-    { symbol: '2330', name: '台積電', price: 595.0, change: 12.5, changePercent: 2.15, volume: 28500 },
+    { symbol: '2330', name: '臺積電', price: 595.0, change: 12.5, changePercent: 2.15, volume: 28500 },
     { symbol: '2317', name: '鴻海', price: 108.5, change: -1.5, changePercent: -1.36, volume: 45200 },
     { symbol: '2454', name: '聯發科', price: 890.0, change: 25.0, changePercent: 2.89, volume: 12300 },
     { symbol: '2882', name: '國泰金', price: 45.8, change: 0.8, changePercent: 1.78, volume: 67800 },
@@ -76,7 +76,7 @@ export default function Market() {
           >
             <Space direction="vertical" size={8} style={{ width: '100%' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ opacity: 0.9, fontSize: 14 }}>台股大盤</span>
+                <span style={{ opacity: 0.9, fontSize: 14 }}>臺股大盤</span>
                 <LineChartOutlined style={{ fontSize: 24 }} />
               </div>
               <div style={{ fontSize: 32, fontWeight: 700 }}>17,850</div>
@@ -216,32 +216,32 @@ export default function Market() {
       </Card>
 
       <Card 
-        title={<span style={{ fontSize: 16, fontWeight: 600 }}>功能开发中</span>}
+        title={<span style={{ fontSize: 16, fontWeight: 600 }}>功能開發中</span>}
         bordered={false}
         className="card-shadow"
         style={{ borderRadius: 16 }}
       >
-        <p style={{ fontSize: 14, color: '#8c8c8c', marginBottom: 12 }}>即将推出更多功能：</p>
+        <p style={{ fontSize: 14, color: '#8c8c8c', marginBottom: 12 }}>即將推出更多功能：</p>
         <Row gutter={[16, 16]}>
           <Col span={8}>
             <div style={{ padding: 16, background: '#f5f5f5', borderRadius: 8 }}>
               <LineChartOutlined style={{ fontSize: 24, color: '#1890ff', marginBottom: 8 }} />
-              <div style={{ fontWeight: 600 }}>K线图表</div>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>实时K线走势</div>
+              <div style={{ fontWeight: 600 }}>K線圖表</div>
+              <div style={{ fontSize: 12, color: '#8c8c8c' }}>實時K線走勢</div>
             </div>
           </Col>
           <Col span={8}>
             <div style={{ padding: 16, background: '#f5f5f5', borderRadius: 8 }}>
               <FireOutlined style={{ fontSize: 24, color: '#faad14', marginBottom: 8 }} />
-              <div style={{ fontWeight: 600 }}>技术指标</div>
+              <div style={{ fontWeight: 600 }}>技術指標</div>
               <div style={{ fontSize: 12, color: '#8c8c8c' }}>MA、KD、MACD等</div>
             </div>
           </Col>
           <Col span={8}>
             <div style={{ padding: 16, background: '#f5f5f5', borderRadius: 8 }}>
               <TrophyOutlined style={{ fontSize: 24, color: '#52c41a', marginBottom: 8 }} />
-              <div style={{ fontWeight: 600 }}>五档明细</div>
-              <div style={{ fontSize: 12, color: '#8c8c8c' }}>买卖盘口数据</div>
+              <div style={{ fontWeight: 600 }}>五檔明細</div>
+              <div style={{ fontSize: 12, color: '#8c8c8c' }}>買賣盤口數據</div>
             </div>
           </Col>
         </Row>

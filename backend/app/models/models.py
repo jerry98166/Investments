@@ -1,5 +1,5 @@
 """
-数据库模型定义
+數據庫模型定義
 """
 from datetime import datetime
 from sqlalchemy import Column, String, Integer, Float, DateTime, Boolean, Enum as SQLEnum, ForeignKey, Text
@@ -10,38 +10,38 @@ from app.core.database import Base
 
 
 class OrderType(str, enum.Enum):
-    """订单类型"""
-    MARKET = "market"  # 市价
-    LIMIT = "limit"    # 限价
-    STOP = "stop"      # 停损
-    STOP_LIMIT = "stop_limit"  # 停损限价
+    """訂單類型"""
+    MARKET = "market"  # 市價
+    LIMIT = "limit"    # 限價
+    STOP = "stop"      # 停損
+    STOP_LIMIT = "stop_limit"  # 停損限價
 
 
 class OrderSide(str, enum.Enum):
-    """买卖方向"""
+    """買賣方向"""
     BUY = "buy"
     SELL = "sell"
 
 
 class OrderStatus(str, enum.Enum):
-    """订单状态"""
-    PENDING = "pending"      # 待处理
+    """訂單狀態"""
+    PENDING = "pending"      # 待處理
     SUBMITTED = "submitted"  # 已提交
     PARTIAL = "partial"      # 部分成交
     FILLED = "filled"        # 全部成交
     CANCELLED = "cancelled"  # 已取消
-    REJECTED = "rejected"    # 已拒绝
+    REJECTED = "rejected"    # 已拒絕
 
 
 class ProductType(str, enum.Enum):
-    """商品类型"""
+    """商品類型"""
     STOCK = "stock"     # 股票
-    FUTURES = "futures" # 期货
-    OPTIONS = "options" # 选择权
+    FUTURES = "futures" # 期貨
+    OPTIONS = "options" # 選擇權
 
 
 class User(Base):
-    """用户模型"""
+    """用戶模型"""
     __tablename__ = "users"
     
     id = Column(Integer, primary_key=True, index=True)
@@ -54,7 +54,7 @@ class User(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
-    # 关联
+    # 關聯
     portfolios = relationship("Portfolio", back_populates="user")
     orders = relationship("Order", back_populates="user")
     strategies = relationship("Strategy", back_populates="user")
@@ -62,26 +62,26 @@ class User(Base):
 
 
 class BrokerAccount(Base):
-    """券商账户"""
+    """券商賬戶"""
     __tablename__ = "broker_accounts"
     
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))
-    broker_name = Column(String(50), default="富邦证券")
+    broker_name = Column(String(50), default="富邦證券")
     account_number = Column(String(50), nullable=False)
     api_key = Column(String(255))
-    encrypted_secret = Column(Text)  # 加密后的密钥
+    encrypted_secret = Column(Text)  # 加密後的密鑰
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
 
 class Portfolio(Base):
-    """投资组合"""
+    """投資組合"""
     __tablename__ = "portfolios"
     
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))
-    symbol = Column(String(20), nullable=False)  # 股票/期货代码
+    symbol = Column(String(20), nullable=False)  # 股票/期貨代碼
     product_type = Column(SQLEnum(ProductType), nullable=False)
     quantity = Column(Integer, default=0)
     avg_price = Column(Float, default=0.0)
@@ -92,12 +92,12 @@ class Portfolio(Base):
     realized_pnl = Column(Float, default=0.0)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
-    # 关联
+    # 關聯
     user = relationship("User", back_populates="portfolios")
 
 
 class Order(Base):
-    """订单"""
+    """訂單"""
     __tablename__ = "orders"
     
     id = Column(Integer, primary_key=True, index=True)
@@ -112,16 +112,16 @@ class Order(Base):
     filled_quantity = Column(Integer, default=0)
     avg_filled_price = Column(Float)
     status = Column(SQLEnum(OrderStatus), default=OrderStatus.PENDING)
-    order_id = Column(String(50), unique=True)  # 券商订单ID
+    order_id = Column(String(50), unique=True)  # 券商訂單ID
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
-    # 关联
+    # 關聯
     user = relationship("User", back_populates="orders")
 
 
 class Trade(Base):
-    """成交记录"""
+    """成交記錄"""
     __tablename__ = "trades"
     
     id = Column(Integer, primary_key=True, index=True)
@@ -144,19 +144,19 @@ class Strategy(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
     name = Column(String(100), nullable=False)
     description = Column(Text)
-    code = Column(Text)  # Python策略代码
-    parameters = Column(Text)  # JSON格式的策略参数
+    code = Column(Text)  # Python策略代碼
+    parameters = Column(Text)  # JSON格式的策略參數
     is_active = Column(Boolean, default=False)
-    backtest_result = Column(Text)  # JSON格式的回测结果
+    backtest_result = Column(Text)  # JSON格式的回測結果
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
-    # 关联
+    # 關聯
     user = relationship("User", back_populates="strategies")
 
 
 class Alert(Base):
-    """价格警报"""
+    """價格警報"""
     __tablename__ = "alerts"
     
     id = Column(Integer, primary_key=True, index=True)
@@ -170,12 +170,12 @@ class Alert(Base):
     triggered_at = Column(DateTime)
     created_at = Column(DateTime, default=datetime.utcnow)
     
-    # 关联
+    # 關聯
     user = relationship("User", back_populates="alerts")
 
 
 class MarketData(Base):
-    """市场数据（K线）"""
+    """市場數據（K線）"""
     __tablename__ = "market_data"
     
     id = Column(Integer, primary_key=True, index=True)
@@ -190,7 +190,7 @@ class MarketData(Base):
 
 
 class News(Base):
-    """财经新闻"""
+    """財經新聞"""
     __tablename__ = "news"
     
     id = Column(Integer, primary_key=True, index=True)
@@ -198,6 +198,6 @@ class News(Base):
     content = Column(Text)
     source = Column(String(100))
     url = Column(String(500))
-    symbols = Column(String(200))  # 相关股票代码，逗号分隔
+    symbols = Column(String(200))  # 相關股票代碼，逗號分隔
     published_at = Column(DateTime)
     created_at = Column(DateTime, default=datetime.utcnow)

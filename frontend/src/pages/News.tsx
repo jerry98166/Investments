@@ -16,23 +16,23 @@ export default function News() {
   const allNews = [
     {
       id: 1,
-      title: '台積電宣佚3nm製程量產，預計Q2貢獻營收',
-      summary: '台積電今日宣佚其3奈米製程已正式進入量產階段，預計將在第二季度為公司帶來顯著營收貢獻...',
+      title: '臺積電宣佚3nm製程量產，預計Q2貢獻營收',
+      summary: '臺積電今日宣佚其3奈米製程已正式進入量產階段，預計將在第二季度為公司帶來顯著營收貢獻...',
       source: '經濟日報',
       category: 'tech',
-      tags: ['台積電', '半導體', '製程'],
-      publishTime: '2小时前',
+      tags: ['臺積電', '半導體', '製程'],
+      publishTime: '2小時前',
       important: true,
       sentiment: 'positive'
     },
     {
       id: 2,
-      title: '台股今日收漲0.71%，突破17,850點關卡',
-      summary: '台股今日表現強勁，加權指數上漲125.5點，收在17,850點，成交量達3,250億元...',
+      title: '臺股今日收漲0.71%，突破17,850點關卡',
+      summary: '臺股今日表現強勁，加權指數上漲125.5點，收在17,850點，成交量達3,250億元...',
       source: '工商時報',
       category: 'market',
       tags: ['大盤', '指數', '成交量'],
-      publishTime: '3小时前',
+      publishTime: '3小時前',
       important: true,
       sentiment: 'positive'
     },
@@ -43,7 +43,7 @@ export default function News() {
       source: '自由財經',
       category: 'company',
       tags: ['聯發科', '財報', '業績'],
-      publishTime: '5小时前',
+      publishTime: '5小時前',
       important: false,
       sentiment: 'positive'
     },
@@ -54,7 +54,7 @@ export default function News() {
       source: 'Bloomberg',
       category: 'global',
       tags: ['美聯儲', '升息', '全球市場'],
-      publishTime: '8小时前',
+      publishTime: '8小時前',
       important: true,
       sentiment: 'positive'
     },
@@ -65,7 +65,7 @@ export default function News() {
       source: '經濟日報',
       category: 'company',
       tags: ['鴻海', '電動車', '合作'],
-      publishTime: '10小时前',
+      publishTime: '10小時前',
       important: false,
       sentiment: 'positive'
     },
@@ -253,14 +253,14 @@ export default function News() {
           >
             <Space direction="vertical" size={8} style={{ width: '100%' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ color: '#8c8c8c', fontSize: 14 }}>科技类</span>
+                <span style={{ color: '#8c8c8c', fontSize: 14 }}>科技類</span>
                 <TrophyOutlined style={{ color: '#1890ff', fontSize: 24 }} />
               </div>
               <div style={{ fontSize: 32, fontWeight: 700, color: '#262626' }}>
                 {techNews.length}
               </div>
               <div style={{ fontSize: 12, color: '#8c8c8c' }}>
-                科技新闻
+                科技新聞
               </div>
             </Space>
           </Card>
@@ -274,7 +274,7 @@ export default function News() {
       >
         <Space direction="vertical" size={24} style={{ width: '100%' }}>
           <Search
-            placeholder="搜索新闻关键词..."
+            placeholder="搜索新聞關鍵詞..."
             size="large"
             prefix={<SearchOutlined />}
             style={{ borderRadius: 8 }}
@@ -289,7 +289,7 @@ export default function News() {
                 key: 'all',
                 label: (
                   <span style={{ fontWeight: 600 }}>
-                    <FileTextOutlined /> 全部资讯 ({allNews.length})
+                    <FileTextOutlined /> 全部資訊 ({allNews.length})
                   </span>
                 ),
                 children: renderNews(allNews),
@@ -298,7 +298,7 @@ export default function News() {
                 key: 'important',
                 label: (
                   <span style={{ fontWeight: 600 }}>
-                    <FireOutlined /> 重要新闻 ({importantNews.length})
+                    <FireOutlined /> 重要新聞 ({importantNews.length})
                   </span>
                 ),
                 children: renderNews(importantNews),
@@ -307,7 +307,7 @@ export default function News() {
                 key: 'market',
                 label: (
                   <span style={{ fontWeight: 600 }}>
-                    <RiseOutlined /> 市场动态 ({marketNews.length})
+                    <RiseOutlined /> 市場動態 ({marketNews.length})
                   </span>
                 ),
                 children: renderNews(marketNews),
@@ -316,7 +316,7 @@ export default function News() {
                 key: 'tech',
                 label: (
                   <span style={{ fontWeight: 600 }}>
-                    <TrophyOutlined /> 科技新闻 ({techNews.length})
+                    <TrophyOutlined /> 科技新聞 ({techNews.length})
                   </span>
                 ),
                 children: renderNews(techNews),

@@ -14,7 +14,7 @@ export default function Dashboard() {
 
   // 持倉數據
   const positions = [
-    { symbol: '2330', name: '台積電', quantity: 1000, price: 595.0, pnl: 15000, pnlPercent: 2.5 },
+    { symbol: '2330', name: '臺積電', quantity: 1000, price: 595.0, pnl: 15000, pnlPercent: 2.5 },
     { symbol: '2317', name: '鴻海', quantity: 2000, price: 108.5, pnl: -5000, pnlPercent: -2.2 },
     { symbol: '2454', name: '聯發科', quantity: 500, price: 980.0, pnl: 25000, pnlPercent: 5.4 },
   ]
@@ -189,7 +189,7 @@ export default function Dashboard() {
             <Space direction="vertical" size={8} style={{ width: '100%' }}>
               <div style={{ fontSize: 14, opacity: 0.9 }}>總資產</div>
               <div style={{ fontSize: 32, fontWeight: 700 }}>
-                ${(accountStats.totalValue / 10000).toFixed(1)}万
+                ${(accountStats.totalValue / 10000).toFixed(1)}萬
               </div>
               <Progress 
                 percent={accountStats.returnRate} 

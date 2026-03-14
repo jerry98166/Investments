@@ -1,8 +1,8 @@
-# 投资交易策略示例
+# 投資交易策略示例
 
-这个目录包含交易策略示例代码。
+這個目錄包含交易策略示例代碼。
 
-## 策略结构
+## 策略結構
 
 ```python
 from app.strategies.base import BaseStrategy
@@ -14,25 +14,25 @@ class MyStrategy(BaseStrategy):
         self.slow_period = params.get('slow_period', 20)
     
     def on_bar(self, bar):
-        """每根K线调用"""
-        # 实现策略逻辑
+        """每根K線調用"""
+        # 實現策略邏輯
         pass
     
     def on_tick(self, tick):
-        """每个Tick调用"""
+        """每個Tick調用"""
         pass
 ```
 
 ## 示例策略
 
-1. **均线交叉策略** - moving_average.py
+1. **均線交叉策略** - moving_average.py
 2. **RSI策略** - rsi.py
-3. **布林带策略** - bollinger_bands.py
-4. **网格交易策略** - grid_trading.py
+3. **布林帶策略** - bollinger_bands.py
+4. **網格交易策略** - grid_trading.py
 
 ## 使用方法
 
-1. 在前端创建策略
-2. 编写策略代码
-3. 回测验证
-4. 启动实盘运行
+1. 在前端創建策略
+2. 編寫策略代碼
+3. 回測驗證
+4. 啓動實盤運行

@@ -1,5 +1,5 @@
 """
-新闻API路由
+新聞API路由
 """
 from typing import List
 from fastapi import APIRouter, Depends, Query
@@ -21,7 +21,7 @@ async def get_news(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取财经新闻"""
+    """獲取財經新聞"""
     query = select(News)
     
     if symbol:
@@ -40,12 +40,12 @@ async def get_news_detail(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取新闻详情"""
+    """獲取新聞詳情"""
     result = await db.execute(select(News).where(News.id == news_id))
     news = result.scalar_one_or_none()
     
     if not news:
-        return {"message": "新闻不存在"}
+        return {"message": "新聞不存在"}
     
     return news
 
@@ -57,7 +57,7 @@ async def search_news(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """搜索新闻"""
+    """搜索新聞"""
     query = select(News).where(
         or_(
             News.title.contains(keyword),

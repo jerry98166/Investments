@@ -6,7 +6,7 @@ const api = axios.create({
   timeout: 10000,
 })
 
-// 请求拦截器
+// 請求攔截器
 api.interceptors.request.use(
   (config) => {
     const token = useAuthStore.getState().token
@@ -20,7 +20,7 @@ api.interceptors.request.use(
   }
 )
 
-// 响应拦截器
+// 響應攔截器
 api.interceptors.response.use(
   (response) => response.data,
   (error) => {
@@ -32,7 +32,7 @@ api.interceptors.response.use(
   }
 )
 
-// ==================== 认证API ====================
+// ==================== 認證API ====================
 export const authAPI = {
   login: (username: string, password: string) =>
     api.post('/auth/login', new URLSearchParams({ username, password }), {
@@ -63,7 +63,7 @@ export const marketAPI = {
   getIndices: () => api.get('/market/index'),
 }
 
-// ==================== 投资组合API ====================
+// ==================== 投資組合API ====================
 export const portfolioAPI = {
   getPositions: () => api.get('/portfolio/positions'),
   getSummary: () => api.get('/portfolio/summary'),
@@ -83,7 +83,7 @@ export const strategyAPI = {
   deleteStrategy: (id: number) => api.delete(`/strategy/${id}`),
 }
 
-// ==================== 警报API ====================
+// ==================== 警報API ====================
 export const alertAPI = {
   createAlert: (data: any) => api.post('/alerts/', data),
   getAlerts: (params?: any) => api.get('/alerts/', { params }),
@@ -91,7 +91,7 @@ export const alertAPI = {
   toggleAlert: (id: number) => api.post(`/alerts/${id}/toggle`),
 }
 
-// ==================== 新闻API ====================
+// ==================== 新聞API ====================
 export const newsAPI = {
   getNews: (params?: any) => api.get('/news/', { params }),
   getNewsDetail: (id: number) => api.get(`/news/${id}`),

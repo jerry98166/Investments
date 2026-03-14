@@ -21,7 +21,7 @@ async def create_order(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """创建订单（下单）"""
+    """創建訂單（下單）"""
     trading_service = TradingService(db)
     order = await trading_service.place_order(current_user.id, order_data)
     return order
@@ -34,7 +34,7 @@ async def get_orders(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取订单列表"""
+    """獲取訂單列表"""
     query = select(Order).where(Order.user_id == current_user.id)
     
     if status:
@@ -56,7 +56,7 @@ async def get_order(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取单个订单详情"""
+    """獲取單個訂單詳情"""
     result = await db.execute(
         select(Order).where(
             and_(Order.id == order_id, Order.user_id == current_user.id)
@@ -67,7 +67,7 @@ async def get_order(
     if not order:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="订单不存在"
+            detail="訂單不存在"
         )
     
     return order
@@ -79,17 +79,17 @@ async def cancel_order(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """取消订单"""
+    """取消訂單"""
     trading_service = TradingService(db)
     success = await trading_service.cancel_order(current_user.id, order_id)
     
     if not success:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="取消订单失败"
+            detail="取消訂單失敗"
         )
     
-    return {"message": "订单已取消", "order_id": order_id}
+    return {"message": "訂單已取消", "order_id": order_id}
 
 
 @router.get("/positions")
@@ -97,7 +97,7 @@ async def get_positions(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取当前持仓"""
+    """獲取當前持倉"""
     trading_service = TradingService(db)
     positions = await trading_service.get_positions(current_user.id)
     return positions
@@ -108,7 +108,7 @@ async def get_account_info(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """获取账户信息"""
+    """獲取賬戶信息"""
     trading_service = TradingService(db)
     account_info = await trading_service.get_account_info(current_user.id)
     return account_info

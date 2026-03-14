@@ -11,7 +11,7 @@ export default function Alerts() {
     { 
       id: 1, 
       symbol: '2330', 
-      name: '台積電',
+      name: '臺積電',
       condition: 'price_above',
       targetPrice: 600.0,
       currentPrice: 595.0,
@@ -255,7 +255,7 @@ export default function Alerts() {
       </Row>
 
       <Card 
-        title={<span style={{ fontSize: 16, fontWeight: 600 }}>警报列表</span>}
+        title={<span style={{ fontSize: 16, fontWeight: 600 }}>警報列表</span>}
         bordered={false}
         className="card-shadow"
         style={{ borderRadius: 16 }}
@@ -266,7 +266,7 @@ export default function Alerts() {
             className="btn-gradient"
             onClick={handleCreateAlert}
           >
-            创建警报
+            創建警報
           </Button>
         }
       >
@@ -283,52 +283,52 @@ export default function Alerts() {
         title={
           <Space>
             <BellOutlined style={{ color: '#1890ff' }} />
-            <span style={{ fontWeight: 600 }}>创建价格警报</span>
+            <span style={{ fontWeight: 600 }}>創建價格警報</span>
           </Space>
         }
         open={isModalOpen}
         onOk={handleModalOk}
         onCancel={() => setIsModalOpen(false)}
-        okText="创建"
+        okText="創建"
         cancelText="取消"
         width={500}
       >
         <Form form={form} layout="vertical" style={{ marginTop: 24 }}>
           <Form.Item 
-            label="股票代码" 
+            label="股票代碼" 
             name="symbol"
-            rules={[{ required: true, message: '请输入股票代码' }]}
+            rules={[{ required: true, message: '請輸入股票代碼' }]}
           >
             <Input placeholder="例如: 2330" size="large" />
           </Form.Item>
 
           <Form.Item 
-            label="警报条件" 
+            label="警報條件" 
             name="condition"
-            rules={[{ required: true, message: '请选择警报条件' }]}
+            rules={[{ required: true, message: '請選擇警報條件' }]}
           >
-            <Select size="large" placeholder="选择条件">
+            <Select size="large" placeholder="選擇條件">
               <Select.Option value="price_above">
-                <RiseOutlined /> 价格突破
+                <RiseOutlined /> 價格突破
               </Select.Option>
               <Select.Option value="price_below">
-                <FallOutlined /> 价格跌破
+                <FallOutlined /> 價格跌破
               </Select.Option>
               <Select.Option value="change_percent">
-                <BellOutlined /> 涨跌幅度
+                <BellOutlined /> 漲跌幅度
               </Select.Option>
             </Select>
           </Form.Item>
 
           <Form.Item 
-            label="目标值" 
+            label="目標值" 
             name="targetValue"
-            rules={[{ required: true, message: '请输入目标值' }]}
+            rules={[{ required: true, message: '請輸入目標值' }]}
           >
             <InputNumber
               size="large"
               style={{ width: '100%' }}
-              placeholder="输入目标价格或百分比"
+              placeholder="輸入目標價格或百分比"
               min={0}
               step={0.01}
             />

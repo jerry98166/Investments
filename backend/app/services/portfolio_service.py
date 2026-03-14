@@ -1,5 +1,5 @@
 """
-投资组合服务层
+投資組合服務層
 """
 from typing import Dict, List
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,13 +10,13 @@ from app.models.models import Portfolio
 
 
 class PortfolioService:
-    """投资组合服务"""
+    """投資組合服務"""
     
     def __init__(self, db: AsyncSession):
         self.db = db
     
     async def get_portfolio_summary(self, user_id: int) -> Dict:
-        """获取投资组合摘要"""
+        """獲取投資組合摘要"""
         try:
             result = await self.db.execute(
                 select(Portfolio).where(Portfolio.user_id == user_id)
@@ -51,14 +51,14 @@ class PortfolioService:
                 ]
             }
         except Exception as e:
-            logger.error(f"获取投资组合摘要失败: {e}")
+            logger.error(f"獲取投資組合摘要失敗: {e}")
             return {}
     
     async def get_performance(self, user_id: int, period: str = "1m") -> Dict:
-        """获取投资绩效"""
+        """獲取投資績效"""
         try:
-            # 这里应该实现绩效计算逻辑
-            # 根据period参数计算不同时间段的绩效
+            # 這裏應該實現績效計算邏輯
+            # 根據period參數計算不同時間段的績效
             performance = {
                 "period": period,
                 "return": 8.5,
@@ -69,18 +69,18 @@ class PortfolioService:
             }
             return performance
         except Exception as e:
-            logger.error(f"获取投资绩效失败: {e}")
+            logger.error(f"獲取投資績效失敗: {e}")
             return {}
     
     async def get_asset_allocation(self, user_id: int) -> Dict:
-        """获取资产配置"""
+        """獲取資產配置"""
         try:
             result = await self.db.execute(
                 select(Portfolio).where(Portfolio.user_id == user_id)
             )
             positions = result.scalars().all()
             
-            # 按产品类型分组
+            # 按產品類型分組
             allocation = {}
             for pos in positions:
                 product_type = pos.product_type.value
@@ -101,21 +101,21 @@ class PortfolioService:
                 "total": total
             }
         except Exception as e:
-            logger.error(f"获取资产配置失败: {e}")
+            logger.error(f"獲取資產配置失敗: {e}")
             return {}
     
     async def calculate_risk_metrics(self, user_id: int) -> Dict:
-        """计算风险指标"""
+        """計算風險指標"""
         try:
-            # 这里应该实现风险指标计算
-            # 包括VaR、Beta、波动率等
+            # 這裏應該實現風險指標計算
+            # 包括VaR、Beta、波動率等
             risk_metrics = {
                 "var_95": 50000,  # 95%置信度的VaR
-                "volatility": 15.5,  # 年化波动率（%）
-                "beta": 1.1,  # 市场beta值
+                "volatility": 15.5,  # 年化波動率（%）
+                "beta": 1.1,  # 市場beta值
                 "max_drawdown": -8.5  # 最大回撤（%）
             }
             return risk_metrics
         except Exception as e:
-            logger.error(f"计算风险指标失败: {e}")
+            logger.error(f"計算風險指標失敗: {e}")
             return {}

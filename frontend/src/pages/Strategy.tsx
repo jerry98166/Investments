@@ -106,7 +106,7 @@ export default function Strategy() {
     }
   ]
 
-  // 策略表现图表
+  // 策略表現圖表
   const performanceOption = {
     title: { text: '', left: 'center' },
     tooltip: { 
@@ -209,7 +209,7 @@ export default function Strategy() {
           >
             <Space direction="vertical" size={8} style={{ width: '100%' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ opacity: 0.9, fontSize: 14 }}>平均胜率</span>
+                <span style={{ opacity: 0.9, fontSize: 14 }}>平均勝率</span>
                 <FireOutlined style={{ fontSize: 24 }} />
               </div>
               <div style={{ fontSize: 32, fontWeight: 700 }}>65.3%</div>
@@ -226,7 +226,7 @@ export default function Strategy() {
           >
             <Space direction="vertical" size={8} style={{ width: '100%' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ color: '#8c8c8c', fontSize: 14 }}>运行中</span>
+                <span style={{ color: '#8c8c8c', fontSize: 14 }}>運行中</span>
                 <ThunderboltOutlined style={{ color: '#faad14', fontSize: 24 }} />
               </div>
               <div style={{ fontSize: 32, fontWeight: 700, color: '#262626' }}>2</div>
@@ -244,13 +244,13 @@ export default function Strategy() {
       <Row gutter={[24, 24]} style={{ marginBottom: 24 }}>
         <Col span={24}>
           <Card 
-            title={<span style={{ fontSize: 16, fontWeight: 600 }}>策略表现对比</span>}
+            title={<span style={{ fontSize: 16, fontWeight: 600 }}>策略表現對比</span>}
             bordered={false}
             className="card-shadow"
             style={{ borderRadius: 16 }}
             extra={
               <Button type="primary" icon={<LineChartOutlined />} className="btn-gradient">
-                查看详情
+                查看詳情
               </Button>
             }
           >
@@ -266,7 +266,7 @@ export default function Strategy() {
         style={{ borderRadius: 16 }}
         extra={
           <Button type="primary" icon={<CodeOutlined />} className="btn-gradient">
-            创建策略
+            創建策略
           </Button>
         }
       >

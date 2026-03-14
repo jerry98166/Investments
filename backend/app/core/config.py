@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     """應用配置"""
     
     # 基礎配置
-    APP_NAME: str = "個人投資交易平台"
+    APP_NAME: str = "個人投資交易平臺"
     VERSION: str = "1.0.0"
     DEBUG: bool = True
     
@@ -48,20 +48,20 @@ class Settings(BaseSettings):
     # Line Notify
     LINE_NOTIFY_TOKEN: Optional[str] = None
     
-    # 日志配置
+    # 日誌配置
     LOG_LEVEL: str = "INFO"
     LOG_FILE: str = "logs/app.log"
     
     # 交易配置
-    MAX_POSITION_SIZE: int = 1000000  # 新台币
+    MAX_POSITION_SIZE: int = 1000000  # 新臺幣
     RISK_PER_TRADE: float = 0.02
     MAX_DAILY_LOSS: int = 50000
     
-    # 回测配置
+    # 回測配置
     BACKTEST_START_DATE: str = "2020-01-01"
     BACKTEST_INITIAL_CAPITAL: int = 1000000
     
-    # 功能开关
+    # 功能開關
     ENABLE_AUTO_TRADING: bool = False
     ENABLE_PRICE_ALERT: bool = True
     ENABLE_NEWS_CRAWLER: bool = True

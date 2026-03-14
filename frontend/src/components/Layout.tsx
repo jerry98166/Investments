@@ -24,7 +24,7 @@ export default function Layout() {
   const { user, logout } = useAuthStore()
 
   const menuItems = [
-    { key: '/', icon: <DashboardOutlined />, label: '儀表板' },
+    { key: '/', icon: <DashboardOutlined />, label: '儀錶板' },
     { key: '/trading', icon: <StockOutlined />, label: '交易' },
     { key: '/market', icon: <LineChartOutlined />, label: '行情' },
     { key: '/portfolio', icon: <PieChartOutlined />, label: '投資組合' },
@@ -85,7 +85,7 @@ export default function Layout() {
           padding: '0 16px',
         }}>
           <TrophyOutlined style={{ fontSize: 24, color: '#667eea' }} />
-          投资交易平台
+          投資交易平臺
         </div>
         <Menu
           mode="inline"
