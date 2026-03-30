@@ -170,7 +170,7 @@ class BacktestResult(BaseModel):
 # ==================== 警報相關 ====================
 class AlertCreate(BaseModel):
     symbol: str
-    condition: str = Field(..., regex="^(>|<|>=|<=|==)$")
+    condition: str = Field(..., pattern="^(>|<|>=|<=|==)$")
     target_price: float = Field(..., gt=0)
     message: Optional[str] = None
 
